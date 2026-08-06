@@ -1,0 +1,1686 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IICM — Program Coordinator Executive Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="coordinator-redesign.css?v=20260806-cal4">
+    <link rel="stylesheet" href="../assets/css/mobile-responsive.css?v=20260806">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </div>
+                <span>IICM Coordinator</span>
+            </div>
+
+            <div class="sidebar-nav-container">
+                <ul class="sidebar-nav">
+                    <li class="sidebar-item active" id="nav-dash">
+                        <a href="javascript:void(0)" onclick="showSection('dash')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-create">
+                        <a href="javascript:void(0)" onclick="showSection('create')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            <span>Create Program</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-list">
+                        <a href="javascript:void(0)" onclick="showSection('list')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                            <span>Program List</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-calendar">
+                        <a href="javascript:void(0)" onclick="showSection('calendar')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Academic Calendar</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-pending">
+                        <a href="javascript:void(0)" onclick="showSection('pending')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span>Pending Approval</span>
+                            <span class="sidebar-badge badge-warning" id="sidebar-badge-pending">2</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-approved">
+                        <a href="javascript:void(0)" onclick="showSection('approved')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>Approved Programs</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-ongoing">
+                        <a href="javascript:void(0)" onclick="showSection('ongoing')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-3.05 11a22.35 22.35 0 0 1-3.95 2z"/></svg>
+                            <span>Ongoing Programs</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-completed">
+                        <a href="javascript:void(0)" onclick="showSection('completed')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                            <span>Completed Programs</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-nominations">
+                        <a href="javascript:void(0)" onclick="showSection('nominations')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span>Review Nominees</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-selected">
+                        <a href="javascript:void(0)" onclick="showSection('selected')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>Selected Candidates</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-faculty-assign">
+                        <a href="javascript:void(0)" onclick="showSection('faculty-assign')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span>Assign Faculty &amp; Schedule</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-fac-master">
+                        <a href="javascript:void(0)" onclick="showSection('fac-master')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span>Faculty Master Directory</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-honorarium">
+                        <a href="javascript:void(0)" onclick="showSection('honorarium')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <span>Honorarium Module</span>
+                            <span class="sidebar-badge badge-warning" id="sidebar-badge-honorarium">NEW</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-mis">
+                        <a href="javascript:void(0)" onclick="showSection('mis')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><rect x="2" y="2" width="20" height="20" rx="2" ry="2" opacity="0"/></svg>
+                            <span>MIS Report</span>
+                            <span class="sidebar-badge badge-warning" id="sidebar-badge-mis">NEW</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item" id="nav-notifications">
+                        <a href="javascript:void(0)" onclick="showSection('notifications')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            <span>Notifications</span>
+                            <span class="sidebar-badge" id="sidebar-badge-notif">3</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Reports</div>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openReportModal('program')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Program Reports</a></li>
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openReportModal('attendance')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Attendance Reports</a></li>
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openReportModal('feedback')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback Reports</a></li>
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openReportModal('certificate')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>Certificate Reports</a></li>
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openReportModal('registration')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>Registration Reports</a></li>
+                </ul>
+
+                <div class="sidebar-section-title">Settings</div>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openSettingsModal('profile')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile Settings</a></li>
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openSettingsModal('password')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Change Password</a></li>
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="openSettingsModal('system')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>System Settings</a></li>
+                    <li class="sidebar-item"><a href="javascript:void(0)" onclick="logoutUser()" style="color:#fca5a5; font-weight:700;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-weather-widget">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/><line x1="8" y1="16" x2="8.01" y2="21"/><line x1="12" y1="16" x2="12.01" y2="21"/><line x1="16" y1="16" x2="16.01" y2="21"/></svg>
+                <div>
+                    <div style="font-weight: 700; color: #ffffff;">27°C</div>
+                    <div style="font-size: 11px; color: rgba(255,255,255,0.7);">Light rain</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="top-navbar-left">
+                    <button class="btn-hamburger" type="button" onclick="toggleSidebar()">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                </div>
+
+                <div class="top-navbar-right">
+                    <button class="notification-bell-btn" type="button" onclick="showSection('notifications')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notification-badge-dot">3</span>
+                    </button>
+
+                    <div class="user-profile-dropdown" onclick="openSettingsModal('profile')">
+                        <div class="user-avatar-circle">PC</div>
+                        <div class="user-profile-meta">
+                            <span class="name">Program Coordinator</span>
+                            <span class="role">IICM Coordinator</span>
+                        </div>
+                    </div>
+
+                    <button type="button" style="border:1px solid #fca5a5; color:#dc2626; font-weight:700; padding:6px 14px; border-radius:8px; display:flex; align-items:center; gap:6px; cursor:pointer; background:#ffffff; font-size:13px;" onclick="logoutUser()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Sign Out
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+
+                <!-- Welcome Header (Dashboard Only) -->
+                <div class="welcome-row dashboard-only">
+                    <div class="welcome-text">
+                        <h1>Welcome back, Program Coordinator <span>👋</span></h1>
+                        <p>Here's what's happening with your programs today.</p>
+                    </div>
+                    <div class="date-selector-chip">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span id="dashboard-date">05 August 2026</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+
+                <!-- 6 Metric Cards Row (Dashboard Only) -->
+                <div class="stat-grid dashboard-only">
+                    <div class="stat-card stat-green">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-val" id="stat-total">12</div>
+                                <div class="stat-label">Total Programs</div>
+                            </div>
+                            <div class="stat-icon-wrapper">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <a href="javascript:void(0)" onclick="showSection('list')">View all programs &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-orange">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-val" id="stat-pending">2</div>
+                                <div class="stat-label">Pending Approval</div>
+                            </div>
+                            <div class="stat-icon-wrapper">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <a href="javascript:void(0)" onclick="showSection('pending')">Review now &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-emerald">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-val" id="stat-approved">7</div>
+                                <div class="stat-label">Approved Programs</div>
+                            </div>
+                            <div class="stat-icon-wrapper">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <a href="javascript:void(0)" onclick="showSection('approved')">View approved &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-blue">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-val" id="stat-ongoing">3</div>
+                                <div class="stat-label">Ongoing Programs</div>
+                            </div>
+                            <div class="stat-icon-wrapper">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-3.05 11a22.35 22.35 0 0 1-3.95 2z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <a href="javascript:void(0)" onclick="showSection('ongoing')">View ongoing &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-purple">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-val" id="stat-todays">4</div>
+                                <div class="stat-label">Today's Programs</div>
+                            </div>
+                            <div class="stat-icon-wrapper">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <a href="javascript:void(0)" onclick="showSection('completed')">View completed &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-pink">
+                        <div class="stat-card-header">
+                            <div>
+                                <div class="stat-val" id="stat-upcoming">5</div>
+                                <div class="stat-label">Upcoming Programs</div>
+                            </div>
+                            <div class="stat-icon-wrapper">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <a href="javascript:void(0)" onclick="showSection('approved')">View upcoming &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Overview Grid (Dashboard Only) -->
+                <div class="overview-grid dashboard-only">
+                    <!-- Quick Actions Card -->
+                    <div class="overview-card">
+                        <div class="overview-card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="quick-grid">
+                            <button class="quick-action-btn" onclick="showSection('create')">
+                                <div class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                                <span>Create Program</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="showSection('list')">
+                                <div class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+                                <span>Program List</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="openQRModalForDemo()">
+                                <div class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                                <span>Generate QR</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="showSection('nominations')">
+                                <div class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                                <span>View Registrations</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="openCertificateModal()">
+                                <div class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                                <span>Generate Certificate</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="openReportModal('program')">
+                                <div class="quick-action-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                                <span>Reports</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Today's Schedule Card -->
+                    <div class="overview-card">
+                        <div class="overview-card-header">
+                            <h3>Today's Schedule</h3>
+                            <a onclick="showSection('ongoing')">View all &rarr;</a>
+                        </div>
+                        <div class="schedule-list">
+                            <div class="schedule-item">
+                                <div class="schedule-time">10:00 AM</div>
+                                <div class="schedule-info">
+                                    <div class="schedule-title">Advanced Mine Safety Management Program</div>
+                                    <div class="schedule-venue">IICM Training Hall, Dhanbad</div>
+                                </div>
+                                <span class="badge-pill status-ongoing">Ongoing</span>
+                            </div>
+
+                            <div class="schedule-item">
+                                <div class="schedule-time">02:00 PM</div>
+                                <div class="schedule-info">
+                                    <div class="schedule-title">Digital Transformation Workshop</div>
+                                    <div class="schedule-venue">IICM Conference Hall, Dhanbad</div>
+                                </div>
+                                <span class="badge-pill status-upcoming">Upcoming</span>
+                            </div>
+
+                            <div class="schedule-item">
+                                <div class="schedule-time">04:30 PM</div>
+                                <div class="schedule-info">
+                                    <div class="schedule-title">Leadership Development Program</div>
+                                    <div class="schedule-venue">IICM Auditorium, Dhanbad</div>
+                                </div>
+                                <span class="badge-pill status-upcoming">Upcoming</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pending Approvals & Notifications Card Stack -->
+                    <div class="overview-card">
+                        <div class="pending-stack">
+                            <!-- Pending Approvals Section -->
+                            <div class="sub-card">
+                                <div class="overview-card-header" style="margin-bottom: 8px;">
+                                    <h3 style="font-size: 14px;">Pending Approvals</h3>
+                                    <a onclick="showSection('pending')">View all &rarr;</a>
+                                </div>
+                                <div class="pending-item">
+                                    <div class="pending-info">
+                                        <div class="title">Women in Mining Leadership Program</div>
+                                        <div class="meta">18 Jul 2026, IICM Hall</div>
+                                    </div>
+                                    <span class="badge-pill status-pending">Pending</span>
+                                </div>
+                                <div class="pending-item">
+                                    <div class="pending-info">
+                                        <div class="title">Environmental Awareness Campaign</div>
+                                        <div class="meta">22 Jul 2026, IICM Campus</div>
+                                    </div>
+                                    <span class="badge-pill status-pending">Pending</span>
+                                </div>
+                            </div>
+
+                            <!-- Latest Notifications Section -->
+                            <div class="sub-card">
+                                <div class="overview-card-header" style="margin-bottom: 8px;">
+                                    <h3 style="font-size: 14px;">Latest Notifications</h3>
+                                    <a onclick="showSection('notifications')">View all &rarr;</a>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon green">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="notification-text">New program 'Women in Mining Leadership Program' submitted for approval.</div>
+                                        <div class="notification-time">10 min ago</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon blue">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="notification-text">15 new registrations for 'Advanced Mine Safety Management Program'.</div>
+                                        <div class="notification-time">45 min ago</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon purple">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="notification-text">Feedback pending for 2 programs.</div>
+                                        <div class="notification-time">1 hr ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 1: DASHBOARD OVERVIEW / PROGRAM LIST TABLE -->
+                <div id="section-programs" class="section-view active">
+                    <div class="table-card">
+                        <!-- Toolbar Header Controls -->
+                        <div class="table-toolbar">
+                            <div class="toolbar-search-group">
+                                <div class="search-input-wrapper">
+                                    <span class="search-icon">🔍</span>
+                                    <input type="text" id="program-search" placeholder="Search program by name, venue or objective..." oninput="loadProgramsTable()">
+                                </div>
+
+                                <select id="filter-status-select" class="select-control" onchange="handleFilterChange()">
+                                    <option value="">All Status</option>
+                                    <option value="ONGOING">Ongoing</option>
+                                    <option value="PENDING_APPROVAL">Pending Approval</option>
+                                    <option value="UPCOMING">Upcoming</option>
+                                    <option value="APPROVED">Approved</option>
+                                    <option value="COMPLETED">Completed</option>
+                                </select>
+
+                                <select id="filter-type-select" class="select-control" onchange="handleFilterChange()">
+                                    <option value="">All Types</option>
+                                    <option value="Technical Training">Technical Training</option>
+                                    <option value="Workshop">Workshop</option>
+                                    <option value="Soft Skills Program">Soft Skills Program</option>
+                                    <option value="Awareness Program">Awareness Program</option>
+                                </select>
+                            </div>
+
+                            <button type="button" class="btn-filter" onclick="loadProgramsTable()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                                <span>Filter</span>
+                            </button>
+                        </div>
+
+                        <!-- Data Table -->
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Program Title</th>
+                                        <th>Program Type</th>
+                                        <th>Venue</th>
+                                        <th>Faculty</th>
+                                        <th>Start Date</th>
+                                        <th>Status</th>
+                                        <th style="text-align: center;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="programs-table-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination Footer -->
+                        <div class="table-footer">
+                            <div id="table-entries-count">Showing 1 to 4 of 4 entries</div>
+                            <div class="pagination">
+                                <button class="page-btn" type="button">&lt;</button>
+                                <button class="page-btn active" type="button">1</button>
+                                <button class="page-btn" type="button">&gt;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: CREATE PROGRAM FORM SECTION -->
+                <div id="section-create" class="section-view">
+                    <div class="table-card">
+                        <h3 style="color: var(--primary-emerald); margin-bottom: 20px; font-size: 18px;" id="form-heading">Create New Program</h3>
+                        <form id="program-form" onsubmit="handleProgramSubmit(event)">
+                            <input type="hidden" id="program-id">
+                            
+                            <div class="form-group">
+                                <label for="prog-title">Program Name / Title *</label>
+                                <input type="text" id="prog-title" class="form-control" required placeholder="e.g. Advanced Mine Safety Management Program">
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="prog-type">Program Type *</label>
+                                    <select id="prog-type" class="form-control" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prog-venue">Venue / Complex *</label>
+                                    <select id="prog-venue" class="form-control" required></select>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="prog-start">Start Date *</label>
+                                    <input type="date" id="prog-start" class="form-control" required onchange="calcDuration()">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prog-end">End Date *</label>
+                                    <input type="date" id="prog-end" class="form-control" required onchange="calcDuration()">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prog-duration">Duration (Days)</label>
+                                    <input type="number" id="prog-duration" class="form-control" readonly style="background: #f1f5f9;">
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="prog-budget">Estimated Budget (INR ₹) *</label>
+                                    <input type="number" id="prog-budget" class="form-control" required placeholder="e.g. 500000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prog-participants">Target Participants *</label>
+                                    <input type="number" id="prog-participants" class="form-control" required value="30">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="prog-objective">Program Objective *</label>
+                                <textarea id="prog-objective" class="form-control" rows="2" required placeholder="Key learning outcomes and objectives..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="prog-description">Description &amp; Context</label>
+                                <textarea id="prog-description" class="form-control" rows="3" placeholder="Detailed program description..."></textarea>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="prog-whatsapp">Official WhatsApp Group Link 💬</label>
+                                    <input type="url" id="prog-whatsapp" class="form-control" placeholder="https://chat.whatsapp.com/ExAmPlELiNk">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prog-instructions">Reporting Instructions 📝</label>
+                                    <input type="text" id="prog-instructions" class="form-control" placeholder="e.g. Report at IICM Training Hall by 9:00 AM">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Target Subsidiary Companies *</label>
+                                <div id="companies-checkbox-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: #fff;"></div>
+                            </div>
+
+                            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                                <button type="button" class="btn-action-sm" onclick="showSection('list')">Cancel</button>
+                                <button type="button" class="btn-action-sm" style="background:#ffedd5; color:#c2410c; border-color:#fed7aa;" onclick="saveAsDraft()">Save as Draft</button>
+                                <button type="submit" class="btn-filter">Submit for GM Approval</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: REVIEW NOMINEES FROM COMPANY MASTER -->
+                <div id="section-nominations" class="section-view">
+                    <div class="table-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+                            <div>
+                                <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Review Nominees (Company Master)</h3>
+                                <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Review employee nominations submitted by companies. Accept/Select candidates for final roster or Reject.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <div class="toolbar-search-group">
+                                <select id="coord-prog-select" class="select-control" onchange="loadCoordinatorNominationsTable()">
+                                    <option value="">-- Select Approved Program --</option>
+                                </select>
+                                <select id="coord-status-select" class="select-control" onchange="loadCoordinatorNominationsTable()">
+                                    <option value="NOMINATED" selected>Pending Review (Nominated)</option>
+                                    <option value="SHORTLISTED">Accepted / Selected</option>
+                                    <option value="REJECTED">Rejected</option>
+                                    <option value="">-- All Statuses --</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn-filter" style="background:#059669;" onclick="finalizeParticipantRoster()">🔒 Lock &amp; Finalize Roster</button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>EIS Code</th>
+                                        <th>Full Name</th>
+                                        <th>Company</th>
+                                        <th>Email &amp; Phone</th>
+                                        <th>Department</th>
+                                        <th>Designation</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coord-nominations-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 6: SELECTED CANDIDATES & EMAIL -->
+                <div id="section-selected" class="section-view">
+                    <div class="table-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+                            <div>
+                                <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Selected Candidates</h3>
+                                <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Candidates accepted and approved by the Program Coordinator from the nominee review list.</p>
+                            </div>
+                            <button type="button" class="btn-filter" style="background:#0284c7; font-size:13px; font-weight:700; padding:8px 16px; border-radius:8px;" onclick="sendEmailToSelectedCandidates()">
+                                ✉️ Send Email to All Selected Candidates
+                            </button>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <div class="toolbar-search-group">
+                                <select id="coord-selected-prog-select" class="select-control" onchange="loadSelectedCandidatesTable()">
+                                    <option value="">-- Select Approved Program --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>EIS Code</th>
+                                        <th>Full Name</th>
+                                        <th>Company</th>
+                                        <th>Email &amp; Phone</th>
+                                        <th>Department</th>
+                                        <th>Designation</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coord-selected-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 7: FACULTY ASSIGNMENT & SCHEDULING -->
+                <div id="section-faculty-assign" class="section-view">
+                    
+                    <!-- FORM: ASSIGN SESSION & INVITE FACULTY -->
+                    <div class="table-card" style="margin-bottom:24px;">
+                        <div style="border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px;">
+                            <h3 style="margin:0; font-size:18px; font-weight:800; color:#1b4332;">Assign Faculty &amp; Invite for Training Sessions</h3>
+                            <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Select program, faculty master, date/time and send invitation email. Track responses (Accept / Decline / Suggest Time) live below.</p>
+                        </div>
+
+                        <form id="faculty-assign-form" onsubmit="handleAssignFacultySubmit(event)">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="assign-prog-select">Approved Program *</label>
+                                    <select id="assign-prog-select" class="form-control" required onchange="loadFacultySchedulesTable()">
+                                        <option value="">-- Select Approved Program --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="assign-faculty-select">Faculty Master *</label>
+                                    <select id="assign-faculty-select" class="form-control" required>
+                                        <option value="">-- Select Faculty --</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="assign-topic">Session Topic / Title *</label>
+                                    <input type="text" id="assign-topic" class="form-control" placeholder="e.g. Mine Safety Management &amp; Statutory Norms" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="assign-subject-select">Training Subject</label>
+                                    <select id="assign-subject-select" class="form-control">
+                                        <option value="">-- Select Subject --</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="assign-date">Session Date *</label>
+                                    <input type="date" id="assign-date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="assign-start">Start Time *</label>
+                                    <input type="time" id="assign-start" class="form-control" value="09:30" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="assign-end">End Time *</label>
+                                    <input type="time" id="assign-end" class="form-control" value="12:30" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="assign-venue-select">Venue</label>
+                                    <select id="assign-venue-select" class="form-control">
+                                        <option value="">-- Select Venue --</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:16px;">
+                                <button type="submit" class="btn-filter" style="background:#1b4332; font-weight:700; padding:10px 22px; font-size:14px; display:flex; align-items:center; gap:8px;">
+                                    <span>📩</span> Invite Faculty &amp; Send Email
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- LIVE SCHEDULE & RESPONSES TABLE -->
+                    <div class="table-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+                            <div>
+                                <h3 style="margin:0; font-size:17px; font-weight:800; color:#1b4332;">Faculty Sessions &amp; Invitation Responses</h3>
+                                <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Live schedule status: Accept, Decline, or Suggest Time responses. Approving suggested time updates schedule live.</p>
+                            </div>
+                            <button type="button" class="btn-action-sm" style="background:#f1f5f9; color:#0f172a; font-weight:700; border:1px solid #cbd5e1;" onclick="loadFacultySchedulesTable()">🔄 Refresh Live Schedule</button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Session Date &amp; Time</th>
+                                        <th>Topic / Session Title</th>
+                                        <th>Faculty Name</th>
+                                        <th>Venue</th>
+                                        <th>Invitation Status</th>
+                                        <th>Faculty Decision &amp; Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="faculty-schedules-body">
+                                    <!-- Injected dynamically by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 8: FACULTY MASTER DIRECTORY & LIVE TEACHING PROGRESS -->
+                <div id="section-fac-master" class="section-view">
+                    
+                    <!-- ADD NEW FACULTY MASTER FORM -->
+                    <div class="table-card" style="margin-bottom:24px;">
+                        <div style="border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px;">
+                            <h3 style="margin:0; font-size:18px; font-weight:800; color:#1b4332;">➕ Add New Faculty Master Record</h3>
+                            <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Add internal core faculty or external visiting expert profiles to assign programs and monitor teaching progress.</p>
+                        </div>
+
+                        <form id="coord-add-faculty-form" onsubmit="handleCoordAddFacultySubmit(event)">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="coord-fac-name">Faculty Name *</label>
+                                    <input type="text" id="coord-fac-name" class="form-control" placeholder="e.g. Dr. Rajesh Sharma" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="coord-fac-email">Email Address *</label>
+                                    <input type="email" id="coord-fac-email" class="form-control" placeholder="e.g. rsharma@iicm.ac.in" required>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label for="coord-fac-phone">Phone Number</label>
+                                    <input type="text" id="coord-fac-phone" class="form-control" placeholder="+91 9876543210">
+                                </div>
+                                <div class="form-group">
+                                    <label for="coord-fac-type">Faculty Type</label>
+                                    <select id="coord-fac-type" class="form-control">
+                                        <option value="INTERNAL">Internal Core Faculty (IICM / CIL)</option>
+                                        <option value="EXTERNAL">External Visiting Expert</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="coord-fac-spec">Specialization / Domain</label>
+                                    <input type="text" id="coord-fac-spec" class="form-control" placeholder="e.g. Mining Engineering &amp; Safety">
+                                </div>
+                            </div>
+
+                            <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:16px;">
+                                <button type="submit" class="btn-filter" style="background:#1b4332; color:#fff; font-weight:700; padding:10px 22px; font-size:14px;">
+                                    ➕ Save Faculty Master Record
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- FACULTY MASTER LIVE PROGRESS CARDS GRID -->
+                    <div class="table-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+                            <div>
+                                <h3 style="margin:0; font-size:18px; font-weight:800; color:#1b4332;">👨‍🏫 Faculty Master Live Teaching Progress Cards</h3>
+                                <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Live card overview of active faculty, assigned lectures, session completion progress %, and status.</p>
+                            </div>
+                            <button type="button" class="btn-action-sm" style="background:#f1f5f9; color:#0f172a; font-weight:700; border:1px solid #cbd5e1; padding:6px 14px;" onclick="loadCoordFacultyMasterTable()">🔄 Refresh Faculty Cards</button>
+                        </div>
+
+                        <!-- Grid Container for Cards -->
+                        <div id="coord-faculty-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: NOTIFICATIONS VIEW -->
+                <div id="section-notifications" class="section-view">
+                    <div class="table-card">
+                        <h3 style="color: var(--primary-emerald); margin-bottom: 20px;">System &amp; Program Notifications</h3>
+                        <div id="notifications-list">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: ACADEMIC CALENDAR MODULE (PIXEL-PERFECT REDESIGN) -->
+                <div id="section-calendar" class="section-view" style="display:none;">
+                    
+                    <!-- Page Header -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:20px;">
+                        <div>
+                            <h2 style="margin:0; font-size:22px; font-weight:800; color:#0f172a;">Academic Calendar</h2>
+                            <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Manage all academic activities, training schedules, holidays, assessments, workshops and important dates.</p>
+                        </div>
+                        <button type="button" class="cal-btn-outline" style="background:#fff;">
+                            📅 <span id="header-today-date">05 August 2026</span> ▾
+                        </button>
+                    </div>
+
+                    <!-- Top 8 KPI Metric Cards Row -->
+                    <div class="cal-kpi-grid">
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon green">📅</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-total">48</div>
+                                <div class="cal-kpi-lbl">Total Events</div>
+                            </div>
+                        </div>
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon orange">📆</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-upcoming">12</div>
+                                <div class="cal-kpi-lbl">Upcoming Events</div>
+                            </div>
+                        </div>
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon blue">🕒</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-today">5</div>
+                                <div class="cal-kpi-lbl">Today's Events</div>
+                            </div>
+                        </div>
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon red">🔴</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-holidays">10</div>
+                                <div class="cal-kpi-lbl">Holidays</div>
+                            </div>
+                        </div>
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon purple">🎓</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-training">8</div>
+                                <div class="cal-kpi-lbl">Training Programs</div>
+                            </div>
+                        </div>
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon teal">📑</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-assessments">6</div>
+                                <div class="cal-kpi-lbl">Assessments</div>
+                            </div>
+                        </div>
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon darkblue">🛠</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-workshops">5</div>
+                                <div class="cal-kpi-lbl">Workshops</div>
+                            </div>
+                        </div>
+                        <div class="cal-kpi-card">
+                            <div class="cal-kpi-icon cyan">🏢</div>
+                            <div>
+                                <div class="cal-kpi-val" id="kpi-visits">2</div>
+                                <div class="cal-kpi-lbl">Company Visits</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="cal-action-bar">
+                        <div class="cal-action-left">
+                            <button type="button" class="cal-btn-primary" onclick="openAddCalendarEventModal()">➕ Add New Event</button>
+                            <button type="button" class="cal-btn-outline" onclick="triggerImportCalendar()">📥 Import Calendar</button>
+                            <button type="button" class="cal-btn-outline" onclick="exportGoogleCalendarICS()">📥 Export Calendar (.ics)</button>
+                            <button type="button" class="cal-btn-outline" onclick="window.print()">🖨 Print Calendar</button>
+                            <button type="button" class="cal-btn-outline" style="border-color:#4285f4; color:#1a73e8; font-weight:700;" onclick="connectGoogleCalendarSync()">📅 Connect Google Calendar</button>
+                        </div>
+                        <div class="cal-action-right">
+                            <select id="cal-filter-type" class="select-control" style="width:auto; height:36px; padding:0 10px; border-radius:8px;" onchange="renderAcademicCalendar()">
+                                <option value="">Filter ▾</option>
+                                <option value="HOLIDAY">🔴 Holidays</option>
+                                <option value="TRAINING">🔵 Training Programs</option>
+                                <option value="WORKSHOP">🟢 Workshops</option>
+                                <option value="ASSESSMENT">🟣 Assessments</option>
+                                <option value="COMPANY_EVENT">🟧 Company Visits</option>
+                            </select>
+                            <input type="text" id="cal-search-input" class="cal-search-input" placeholder="🔍 Search event..." onkeyup="filterCalendarBySearch()">
+                        </div>
+                    </div>
+
+                    <!-- 2-Column Workspace Grid -->
+                    <div class="cal-workspace-grid">
+                        
+                        <!-- Left Workspace Column (~75%) -->
+                        <div class="table-card" style="padding:20px; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                            
+                            <!-- Navigation & View Modes Header -->
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <button type="button" class="cal-btn-outline" style="padding:4px 10px;" onclick="navigateCalendarMonth(-1)">‹</button>
+                                    <button type="button" class="cal-btn-outline" style="padding:4px 10px;" onclick="navigateCalendarMonth(1)">›</button>
+                                    <button type="button" class="cal-btn-outline" style="padding:4px 12px; font-weight:600;" onclick="navigateCalendarToday()">Today</button>
+                                </div>
+
+                                <h3 id="cal-month-year-label" style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">August 2026</h3>
+
+                                <div style="display:flex; background:#f1f5f9; border-radius:8px; padding:3px; gap:2px;">
+                                    <button type="button" class="btn-action-sm cal-view-btn active" id="view-mode-month" onclick="switchCalendarViewMode('month')" style="padding:5px 12px; border-radius:6px; font-weight:600;">Month</button>
+                                    <button type="button" class="btn-action-sm cal-view-btn" id="view-mode-week" onclick="switchCalendarViewMode('week')" style="padding:5px 12px; border-radius:6px; font-weight:600;">Week</button>
+                                    <button type="button" class="btn-action-sm cal-view-btn" id="view-mode-day" onclick="switchCalendarViewMode('day')" style="padding:5px 12px; border-radius:6px; font-weight:600;">Day</button>
+                                    <button type="button" class="btn-action-sm cal-view-btn" id="view-mode-agenda" onclick="switchCalendarViewMode('agenda')" style="padding:5px 12px; border-radius:6px; font-weight:600;">Agenda</button>
+                                </div>
+                            </div>
+
+                            <!-- View 1: Month View Grid -->
+                            <div id="calendar-grid-view" style="display:block;">
+                                <div style="display:grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap:1px; background:#e2e8f0; border:1px solid #e2e8f0; border-top-left-radius:10px; border-top-right-radius:10px; overflow:hidden;">
+                                    <div style="background:#f8fafc; padding:10px 4px; text-align:center; font-weight:700; font-size:12px; color:#475569;">Sun</div>
+                                    <div style="background:#f8fafc; padding:10px 4px; text-align:center; font-weight:700; font-size:12px; color:#475569;">Mon</div>
+                                    <div style="background:#f8fafc; padding:10px 4px; text-align:center; font-weight:700; font-size:12px; color:#475569;">Tue</div>
+                                    <div style="background:#f8fafc; padding:10px 4px; text-align:center; font-weight:700; font-size:12px; color:#475569;">Wed</div>
+                                    <div style="background:#f8fafc; padding:10px 4px; text-align:center; font-weight:700; font-size:12px; color:#475569;">Thu</div>
+                                    <div style="background:#f8fafc; padding:10px 4px; text-align:center; font-weight:700; font-size:12px; color:#475569;">Fri</div>
+                                    <div style="background:#f8fafc; padding:10px 4px; text-align:center; font-weight:700; font-size:12px; color:#475569;">Sat</div>
+                                </div>
+                                <div id="calendar-days-grid" style="display:grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap:1px; background:#e2e8f0; border-bottom-left-radius:10px; border-bottom-right-radius:10px; overflow:hidden;">
+                                    <!-- Dynamic calendar cells -->
+                                </div>
+                            </div>
+
+                            <!-- View 2: Agenda View Container -->
+                            <div id="calendar-agenda-view" style="display:none; padding:10px 0;">
+                                <div id="agenda-items-container">
+                                    <!-- Agenda items -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Right Sidebar Column (~25%) -->
+                        <div>
+                            
+                            <!-- Card 1: Upcoming Events -->
+                            <div class="cal-sidebar-card">
+                                <div class="cal-sidebar-header">
+                                    <span class="cal-sidebar-title">Upcoming Events</span>
+                                    <span class="cal-sidebar-link" onclick="switchCalendarViewMode('agenda')">View all →</span>
+                                </div>
+                                <div id="upcoming-events-list">
+                                    <!-- Dynamically Injected -->
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Today's Schedule -->
+                            <div class="cal-sidebar-card">
+                                <div class="cal-sidebar-header">
+                                    <span class="cal-sidebar-title">Today's Schedule</span>
+                                    <span class="cal-sidebar-link" onclick="switchCalendarViewMode('day')">View all →</span>
+                                </div>
+                                <div id="todays-schedule-list">
+                                    <!-- Dynamically Injected -->
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Pending Approvals -->
+                            <div class="cal-sidebar-card">
+                                <div class="cal-sidebar-header">
+                                    <span class="cal-sidebar-title">Pending Approvals</span>
+                                    <span class="cal-sidebar-link" onclick="showSection('pending')">View all →</span>
+                                </div>
+                                <div id="pending-approvals-list">
+                                    <!-- Dynamically Injected -->
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Quick Actions -->
+                            <div class="cal-sidebar-card">
+                                <div class="cal-sidebar-header" style="margin-bottom:10px;">
+                                    <span class="cal-sidebar-title">Quick Actions</span>
+                                </div>
+                                <div class="quick-action-grid">
+                                    <div class="quick-action-btn" onclick="openAddCalendarEventModal()">
+                                        <div class="icon">➕</div>
+                                        <div class="label">Add Event</div>
+                                    </div>
+                                    <div class="quick-action-btn" onclick="openAddCalendarEventModal('HOLIDAY')">
+                                        <div class="icon">🔴</div>
+                                        <div class="label">Add Holiday</div>
+                                    </div>
+                                    <div class="quick-action-btn" onclick="openAddCalendarEventModal('OTHER')">
+                                        <div class="icon">🔔</div>
+                                        <div class="label">Add Reminder</div>
+                                    </div>
+                                    <div class="quick-action-btn" onclick="openReportModal('program')">
+                                        <div class="icon">📊</div>
+                                        <div class="label">Event Report</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SECTION: HONORARIUM MANAGEMENT MODULE -->
+                <div id="section-honorarium" class="section-view" style="display:none;">
+
+                    <!-- Premium Header Card — No Steps -->
+                    <div style="background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #047857 100%); border-radius: 16px; padding: 28px 32px; color: #ffffff; margin-bottom: 24px; box-shadow: 0 10px 32px rgba(6,78,59,0.22); position:relative; overflow:hidden;">
+                        <!-- Decorative circle -->
+                        <div style="position:absolute; top:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,0.05); pointer-events:none;"></div>
+                        <div style="position:absolute; bottom:-60px; right:120px; width:140px; height:140px; border-radius:50%; background:rgba(52,211,153,0.07); pointer-events:none;"></div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+                                    <div style="width:46px; height:46px; background:rgba(52,211,153,0.18); border:1.5px solid rgba(52,211,153,0.4); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px;">💰</div>
+                                    <div>
+                                        <h2 style="margin:0; font-size:22px; font-weight:900; color:#ffffff; letter-spacing:-0.3px;">Honorarium Management</h2>
+                                        <p style="margin:2px 0 0 0; font-size:13px; color:#a7f3d0; font-weight:600;">Payment Lifecycle for Faculty, Trainers &amp; Guest Speakers</p>
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                                    <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-size:12px; font-weight:700; color:#d1fae5;">🔄 Auto-fetch Session</span>
+                                    <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-size:12px; font-weight:700; color:#d1fae5;">✅ Finance Verification</span>
+                                    <span style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-size:12px; font-weight:700; color:#d1fae5;">🏛️ GM Approval</span>
+                                    <span style="background:rgba(52,211,153,0.2); border:1px solid rgba(52,211,153,0.4); padding:5px 14px; border-radius:20px; font-size:12px; font-weight:700; color:#34d399;">🧾 Payment &amp; Voucher</span>
+                                </div>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
+                                <button type="button" onclick="openGenerateHonorariumModal()" style="background:#34d399; color:#022c22; border:none; font-size:14px; font-weight:800; padding:12px 24px; border-radius:10px; cursor:pointer; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(52,211,153,0.3); transition:all 0.2s;" onmouseover="this.style.background='#6ee7b7'" onmouseout="this.style.background='#34d399'">
+                                    ➕ Generate Honorarium Bill
+                                </button>
+                                <span style="font-size:12px; color:#6ee7b7; font-weight:600; text-align:right;">After programme completion</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Stat Cards -->
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:18px; margin-bottom:24px;">
+                        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,0.05); display:flex; flex-direction:column; gap:4px;">
+                            <div style="font-size:28px; font-weight:900; color:#064e3b;" id="hon-stat-total">4</div>
+                            <div style="font-size:13px; font-weight:700; color:#334155;">Total Honorarium Bills</div>
+                            <div style="font-size:11.5px; color:#10b981; font-weight:700; margin-top:2px;">● Lifecycle Active</div>
+                        </div>
+                        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,0.05); display:flex; flex-direction:column; gap:4px;">
+                            <div style="font-size:28px; font-weight:900; color:#d97706;" id="hon-stat-pending">1</div>
+                            <div style="font-size:13px; font-weight:700; color:#334155;">Pending GM Sanction</div>
+                            <div style="font-size:11.5px; color:#d97706; font-weight:700; margin-top:2px;">● Finance Audited</div>
+                        </div>
+                        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,0.05); display:flex; flex-direction:column; gap:4px;">
+                            <div style="font-size:28px; font-weight:900; color:#2563eb;" id="hon-stat-disbursed">₹ 27,000</div>
+                            <div style="font-size:13px; font-weight:700; color:#334155;">Total Disbursed Payments</div>
+                            <div style="font-size:11.5px; color:#2563eb; font-weight:700; margin-top:2px;">● Released &amp; Transferred</div>
+                        </div>
+                        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,0.05); display:flex; flex-direction:column; gap:4px;">
+                            <div style="font-size:28px; font-weight:900; color:#059669;" id="hon-stat-vouchers">3 Uploaded</div>
+                            <div style="font-size:13px; font-weight:700; color:#334155;">Stores Metadata Vouchers</div>
+                            <div style="font-size:11.5px; color:#059669; font-weight:700; margin-top:2px;">● UTR &amp; Receipt Logged</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Data Table Container -->
+                    <div class="table-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid #e2e8f0; padding-bottom:14px; flex-wrap:wrap; gap:12px;">
+                            <div>
+                                <h3 style="margin:0; font-size:20px; font-weight:800; color:#064e3b;">Honorarium Slips &amp; Stores Disbursement Register</h3>
+                                <p style="margin:4px 0 0 0; font-size:14px; color:#64748b;">Includes UTR Number, Voucher Attachment, Bill Number, and Disbursal Payment Dates.</p>
+                            </div>
+                            <div>
+                                <input type="text" id="hon-search-input" class="form-control" placeholder="🔍 Search Faculty, Bill No, UTR..." style="width:280px; padding:9px 14px; font-size:13.5px; border:1px solid #cbd5e1; border-radius:8px;" oninput="loadHonorariumTable()">
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bill Ref &amp; Date</th>
+                                        <th>Faculty Member</th>
+                                        <th>Auto-Fetched Session</th>
+                                        <th>Gross / Net Amount</th>
+                                        <th>Lifecycle Status</th>
+                                        <th>Stores Data (UTR / Bill / Date)</th>
+                                        <th>Voucher Receipt</th>
+                                        <th style="text-align:right;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="honorarium-table-body">
+                                    <!-- Injected dynamically by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <!-- SECTION: MIS REPORT MODULE (STEP 12)                    -->
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <div id="section-mis" class="section-view" style="display:none;">
+
+                    <!-- Header Card -->
+                    <div style="background:linear-gradient(135deg,#1e3a5f 0%,#1e40af 60%,#2563eb 100%); border-radius:16px; padding:28px 32px; color:#fff; margin-bottom:24px; box-shadow:0 10px 32px rgba(37,99,235,0.2); position:relative; overflow:hidden;">
+                        <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05);pointer-events:none;"></div>
+                        <div style="position:absolute;bottom:-50px;right:140px;width:130px;height:130px;border-radius:50%;background:rgba(96,165,250,0.08);pointer-events:none;"></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+                            <div>
+                                <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                                    <div style="width:46px;height:46px;background:rgba(96,165,250,0.2);border:1.5px solid rgba(96,165,250,0.4);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">📊</div>
+                                    <div>
+                                        <h2 style="margin:0;font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.3px;">MIS Report — Step 12</h2>
+                                        <p style="margin:2px 0 0 0;font-size:13px;color:#bfdbfe;font-weight:600;">Management Information System — Database to PDF / Excel Export</p>
+                                    </div>
+                                </div>
+                                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+                                    <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;color:#dbeafe;">📅 Year &amp; Quarter</span>
+                                    <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;color:#dbeafe;">🎓 Programme &amp; Faculty</span>
+                                    <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;color:#dbeafe;">📋 Attendance &amp; Feedback</span>
+                                    <span style="background:rgba(96,165,250,0.2);border:1px solid rgba(96,165,250,0.4);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;color:#93c5fd;">💰 Payment Status</span>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                                <button type="button" onclick="exportMISExcel()" style="background:#22c55e;color:#fff;border:none;font-size:13.5px;font-weight:800;padding:11px 20px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(34,197,94,0.3);transition:all 0.2s;" onmouseover="this.style.background='#16a34a'" onmouseout="this.style.background='#22c55e'">
+                                    📥 Export Excel
+                                </button>
+                                <button type="button" onclick="exportMISPDF()" style="background:#ef4444;color:#fff;border:none;font-size:13.5px;font-weight:800;padding:11px 20px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(239,68,68,0.3);transition:all 0.2s;" onmouseover="this.style.background='#dc2626'" onmouseout="this.style.background='#ef4444'">
+                                    📄 Export PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Controls -->
+                    <div class="table-card" style="margin-bottom:20px; padding:18px 24px;">
+                        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                            <span style="font-size:14px;font-weight:800;color:#0f172a;">🔍 Filter By:</span>
+                            <select id="mis-filter-year" class="form-control" style="width:130px;" onchange="loadMISReport()">
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                            <select id="mis-filter-quarter" class="form-control" style="width:160px;" onchange="loadMISReport()">
+                                <option value="">All Quarters</option>
+                                <option value="1">Q1 (Jan–Mar)</option>
+                                <option value="2">Q2 (Apr–Jun)</option>
+                                <option value="3">Q3 (Jul–Sep)</option>
+                                <option value="4">Q4 (Oct–Dec)</option>
+                            </select>
+                            <select id="mis-filter-programme" class="form-control" style="width:220px;" onchange="loadMISReport()">
+                                <option value="">All Programmes</option>
+                            </select>
+                            <select id="mis-filter-faculty" class="form-control" style="width:200px;" onchange="loadMISReport()">
+                                <option value="">All Faculty</option>
+                            </select>
+                            <button type="button" onclick="resetMISFilters()" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;font-size:13px;font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;">↺ Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Summary Cards -->
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px;">
+                        <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                            <div style="font-size:28px;font-weight:900;color:#1e40af;" id="mis-kpi-programmes">—</div>
+                            <div style="font-size:13px;font-weight:700;color:#334155;margin-top:2px;">Programmes Conducted</div>
+                            <div style="font-size:11.5px;color:#2563eb;font-weight:700;margin-top:4px;">● Total in period</div>
+                        </div>
+                        <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                            <div style="font-size:28px;font-weight:900;color:#059669;" id="mis-kpi-participants">—</div>
+                            <div style="font-size:13px;font-weight:700;color:#334155;margin-top:2px;">Participants Trained</div>
+                            <div style="font-size:11.5px;color:#059669;font-weight:700;margin-top:4px;">● Selected nominees</div>
+                        </div>
+                        <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                            <div style="font-size:28px;font-weight:900;color:#d97706;" id="mis-kpi-attendance">—</div>
+                            <div style="font-size:13px;font-weight:700;color:#334155;margin-top:2px;">Avg. Attendance Rate</div>
+                            <div style="font-size:11.5px;color:#d97706;font-weight:700;margin-top:4px;">● QR scan logs</div>
+                        </div>
+                        <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                            <div style="font-size:28px;font-weight:900;color:#7c3aed;" id="mis-kpi-disbursed">—</div>
+                            <div style="font-size:13px;font-weight:700;color:#334155;margin-top:2px;">Total Honorarium Paid</div>
+                            <div style="font-size:11.5px;color:#7c3aed;font-weight:700;margin-top:4px;">● Net disbursed (₹)</div>
+                        </div>
+                    </div>
+
+                    <!-- Report Tabs -->
+                    <div class="table-card">
+                        <!-- Tab Navigation -->
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;border-bottom:2px solid #e2e8f0;padding-bottom:16px;">
+                            <button type="button" id="mis-tab-year" onclick="switchMISTab('year')" class="mis-tab-btn mis-tab-active" style="background:#1e40af;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">📅 Year-wise</button>
+                            <button type="button" id="mis-tab-quarter" onclick="switchMISTab('quarter')" class="mis-tab-btn" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">📆 Quarter-wise</button>
+                            <button type="button" id="mis-tab-programme" onclick="switchMISTab('programme')" class="mis-tab-btn" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">🎓 Programme-wise</button>
+                            <button type="button" id="mis-tab-faculty" onclick="switchMISTab('faculty')" class="mis-tab-btn" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">👤 Faculty-wise</button>
+                            <button type="button" id="mis-tab-attendance" onclick="switchMISTab('attendance')" class="mis-tab-btn" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">✅ Attendance</button>
+                            <button type="button" id="mis-tab-feedback" onclick="switchMISTab('feedback')" class="mis-tab-btn" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">⭐ Feedback</button>
+                            <button type="button" id="mis-tab-payment" onclick="switchMISTab('payment')" class="mis-tab-btn" style="background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">💰 Payment</button>
+                        </div>
+
+                        <!-- Tab Title -->
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                            <div>
+                                <h3 id="mis-tab-title" style="margin:0;font-size:18px;font-weight:800;color:#1e40af;">📅 Year-wise Report</h3>
+                                <p id="mis-tab-subtitle" style="margin:4px 0 0 0;font-size:13.5px;color:#64748b;">Annual programme summary and honorarium disbursement data</p>
+                            </div>
+                            <span id="mis-row-count" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:13px;font-weight:700;padding:6px 14px;border-radius:20px;">— Records</span>
+                        </div>
+
+                        <!-- Dynamic Table -->
+                        <div class="table-responsive">
+                            <table class="data-table" id="mis-main-table">
+                                <thead id="mis-table-head">
+                                    <!-- Injected by JS per tab -->
+                                </thead>
+                                <tbody id="mis-table-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- ═══════════════════════════════════════════════════════ -->
+
+                <footer class="dashboard-footer">
+                    &copy; 2026 IICM Coordinator. All rights reserved.
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- View Program Details Modal -->
+    <div class="modal-overlay" id="view-program-modal" style="display:none;" onclick="closeViewProgramModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="v-prog-title">Program Specification</h3>
+                <button type="button" class="modal-close" onclick="closeViewProgramModal(event)">&times;</button>
+            </div>
+            <div class="modal-body" id="v-prog-details-body">
+                <!-- Injected by JS -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-action-sm" onclick="closeViewProgramModal(event)">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timetable & Faculty Scheduling Modal -->
+    <div class="modal-overlay" id="timetable-modal" style="display:none;" onclick="closeTimetableModal(event)">
+        <div class="modal-card" style="max-width: 800px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="tt-modal-title">Faculty Assignment &amp; Timetable</h3>
+                <button type="button" class="modal-close" onclick="closeTimetableModal(event)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="timetable-form" onsubmit="handleAddSessionSchedule(event)">
+                    <input type="hidden" id="tt-program-id">
+                    
+                    <h4 style="color:var(--primary-emerald); margin-bottom:12px; font-size:14px;">Add New Session Schedule</h4>
+                    <div class="form-group">
+                        <label>Session Topic Title *</label>
+                        <input type="text" id="tt-topic" class="form-control" required placeholder="e.g. Opencast Mine Safety & Telematics">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label>Training Subject</label>
+                            <select id="tt-subject" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Assign Faculty Member *</label>
+                            <select id="tt-faculty" class="form-control" required></select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label>Session Date *</label>
+                            <input type="date" id="tt-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Start Time *</label>
+                            <input type="time" id="tt-start" class="form-control" required value="09:30">
+                        </div>
+                        <div class="form-group">
+                            <label>End Time *</label>
+                            <input type="time" id="tt-end" class="form-control" required value="11:30">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-filter" style="width:100%; justify-content:center;">➕ Add Session Schedule &amp; Assign Faculty</button>
+                </form>
+
+                <h4 style="margin-top:24px; color:var(--primary-emerald); font-size:14px;">Scheduled Sessions Matrix</h4>
+                <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Topic Title</th>
+                                <th>Faculty</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tt-schedules-tbody">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-action-sm" onclick="closeTimetableModal(event)">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code & Live Attendance Modal -->
+    <div class="modal-overlay" id="qr-modal" style="display:none;" onclick="closeQRModal(event)">
+        <div class="modal-card" style="max-width: 650px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="qr-modal-title">Session QR Code Generator &amp; Live Monitor</h3>
+                <button type="button" class="modal-close" onclick="closeQRModal(event)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-projection-box">
+                    <h4 id="qr-session-title" style="color:var(--primary-emerald); font-size:16px; margin-bottom:4px;">Advanced Mine Safety Management Program</h4>
+                    <p id="qr-session-time" style="font-size:12px; color:var(--text-muted);">Session 1 • 10:00 AM to 11:30 AM</p>
+                    
+                    <div id="qr-code-container" class="qr-svg-wrapper">
+                        <!-- SVG QR generated dynamically -->
+                    </div>
+
+                    <div style="font-family:monospace; font-size:14px; font-weight:700; color:var(--primary-emerald);" id="qr-token-display">TOKEN: IICM-2026-SAFETY-9981</div>
+                    <small style="color:var(--text-muted); display:block; margin-top:4px;">Project this QR code on screen for trainees to scan &amp; mark attendance.</small>
+                </div>
+
+                <div style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid var(--border-color);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+                        <strong>Live Session Attendance Progress</strong>
+                        <span id="live-attendance-pct" style="font-weight:700; color:#059669;">85% Present</span>
+                    </div>
+                    <div style="height:8px; background:#e2e8f0; border-radius:4px; margin-top:8px; overflow:hidden;">
+                        <div id="live-bar-fill" style="width:85%; height:100%; background:#059669; border-radius:4px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-action-sm" onclick="closeQRModal(event)">Close Screen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Generator Modal -->
+    <div class="modal-overlay" id="certificate-modal" style="display:none;" onclick="closeCertificateModal(event)">
+        <div class="modal-card" style="max-width: 650px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Generate Course Certificates</h3>
+                <button type="button" class="modal-close" onclick="closeCertificateModal(event)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Select Completed Program</label>
+                    <select class="form-control" id="cert-program-select">
+                        <option value="5">Environmental Awareness Campaign (30 Jul 2026)</option>
+                        <option value="1">Executive Leadership Development Program (18 Aug 2026)</option>
+                    </select>
+                </div>
+                <div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:16px; border-radius:8px; text-align:center;">
+                    <div style="font-size:24px; margin-bottom:8px;">📜</div>
+                    <h4 style="color:#047857; font-size:15px; margin-bottom:4px;">Certificate Generator Ready</h4>
+                    <p style="font-size:12.5px; color:#15803d;">Generate standardized digitally signed PDF certificates for all 28 confirmed participants.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-action-sm" onclick="closeCertificateModal(event)">Cancel</button>
+                <button type="button" class="btn-filter" style="background:#047857;" onclick="triggerCertificateGeneration()">⚡ Batch Generate &amp; Download Certificates</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Modal -->
+    <div class="modal-overlay" id="reports-modal" style="display:none;" onclick="closeReportModal(event)">
+        <div class="modal-card" style="max-width: 750px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="report-modal-title">Executive Program Reports</h3>
+                <button type="button" class="modal-close" onclick="closeReportModal(event)">&times;</button>
+            </div>
+            <div class="modal-body" id="report-modal-content">
+                <!-- Content injected dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-filter" onclick="downloadReportExport()">📥 Export CSV / PDF</button>
+                <button type="button" class="btn-action-sm" onclick="closeReportModal(event)">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal" style="display:none;" onclick="closeSettingsModal(event)">
+        <div class="modal-card" style="max-width: 550px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="settings-modal-title">Coordinator Settings</h3>
+                <button type="button" class="modal-close" onclick="closeSettingsModal(event)">&times;</button>
+            </div>
+            <div class="modal-body" id="settings-modal-content">
+                <!-- Content injected dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-filter" onclick="saveSettings()">Save Settings</button>
+                <button type="button" class="btn-action-sm" onclick="closeSettingsModal(event)">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Calendar Event Form Modal -->
+    <div class="modal-overlay" id="calendar-event-modal" style="display:none;" onclick="closeCalendarEventModal(event)">
+        <div class="modal-card" style="max-width: 600px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="cal-modal-title">Create Academic Calendar Event</h3>
+                <button type="button" class="modal-close" onclick="closeCalendarEventModal(event)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="calendar-event-form" onsubmit="handleSaveCalendarEvent(event)">
+                    <input type="hidden" id="cal-event-id">
+                    
+                    <div class="form-group">
+                        <label for="cal-title">Event Title *</label>
+                        <input type="text" id="cal-title" class="form-control" placeholder="e.g. Executive Leadership Workshop" required>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label for="cal-event-type">Event Category *</label>
+                            <select id="cal-event-type" class="form-control" required>
+                                <option value="TRAINING">🔵 Training Schedule</option>
+                                <option value="WORKSHOP">🟢 Workshop</option>
+                                <option value="ASSESSMENT">🟣 Assessment</option>
+                                <option value="COMPANY_EVENT">🟧 Company Event</option>
+                                <option value="OTHER">⚪ Other / Reminder</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cal-program">Linked Program (Optional)</label>
+                            <select id="cal-program" class="form-control">
+                                <option value="">-- None / General Event --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label for="cal-start-date">Start Date *</label>
+                            <input type="date" id="cal-start-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cal-end-date">End Date *</label>
+                            <input type="date" id="cal-end-date" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label for="cal-start-time">Start Time</label>
+                            <input type="time" id="cal-start-time" class="form-control" value="09:30">
+                        </div>
+                        <div class="form-group">
+                            <label for="cal-end-time">End Time</label>
+                            <input type="time" id="cal-end-time" class="form-control" value="16:30">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cal-description">Description &amp; Agenda</label>
+                        <textarea id="cal-description" class="form-control" rows="3" placeholder="Brief summary or instructions..."></textarea>
+                    </div>
+
+                    <div class="modal-footer" style="padding-left:0; padding-right:0; padding-bottom:0;">
+                        <button type="button" class="btn-action-sm" onclick="closeCalendarEventModal(event)">Cancel</button>
+                        <button type="submit" class="btn-filter" style="background:#2563eb;">Save Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Faculty Profile Details & Live Response Modal -->
+    <div class="modal-overlay" id="faculty-detail-modal" style="display:none;" onclick="closeFacultyDetailModal(event)">
+        <div class="modal-card" style="max-width: 720px;" onclick="event.stopPropagation()">
+            <div class="modal-header" style="border-bottom:1px solid #e2e8f0; padding-bottom:14px;">
+                <h3 id="fac-modal-title" style="margin:0; font-size:18px; font-weight:800; color:#1b4332;">Faculty Master Profile &amp; Live Responses</h3>
+                <button type="button" class="modal-close" onclick="closeFacultyDetailModal(event)">&times;</button>
+            </div>
+            <div class="modal-body" id="fac-modal-body" style="padding-top:16px;">
+                <!-- Injected dynamically by JS -->
+            </div>
+            <div class="modal-footer" style="border-top:1px solid #e2e8f0; padding-top:12px;">
+                <button type="button" class="btn-action-sm" style="background:#64748b; color:#fff; font-weight:700; padding:6px 14px;" onclick="closeFacultyDetailModal(event)">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Honorarium Bill Modal (Step 11 Workflow) -->
+    <div class="modal-overlay" id="generate-honorarium-modal" style="display:none;" onclick="closeGenerateHonorariumModal(event)">
+        <div class="modal-card" style="max-width: 680px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>➕ Generate Honorarium Bill (Step 11 Workflow)</h3>
+                <button type="button" class="modal-close" onclick="closeGenerateHonorariumModal(event)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="generate-hon-form" onsubmit="handleGenerateHonorariumSubmit(event)">
+                    
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label style="font-weight:700; color:#0f172a;">Select Completed Session (Auto-Fetch Data) *</label>
+                        <select id="hon-session-select" class="form-control" required style="padding:11px; font-size:14px; border:1.5px solid #064e3b; font-weight:600;" onchange="onAutoFetchSessionChange()">
+                            <!-- Dynamic completed sessions -->
+                        </select>
+                    </div>
+
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:18px;">
+                        <h4 style="margin:0 0 10px 0; color:#064e3b; font-size:14.5px;">📋 Auto-Fetched Session Readouts</h4>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13.5px; color:#334155;">
+                            <div>👤 <strong>Faculty:</strong> <span id="af-faculty-name">Dr. Priya Sharma</span></div>
+                            <div>📅 <strong>Session Date:</strong> <span id="af-session-date">2026-08-09</span></div>
+                            <div>⏱️ <strong>Lectures Duration:</strong> <span id="af-session-hours">4 Hours</span></div>
+                            <div>💰 <strong>Standard Rate:</strong> <span id="af-session-rate">₹ 2,500 / Hour</span></div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:18px;">
+                        <div class="form-group">
+                            <label style="font-weight:700; color:#0f172a;">Gross Honorarium (₹)</label>
+                            <input type="number" id="hon-gross-val" class="form-control" value="10000" readonly style="background:#f1f5f9; font-weight:800; color:#064e3b;">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:700; color:#0f172a;">TDS Deduction (10%)</label>
+                            <input type="number" id="hon-tds-val" class="form-control" value="1000" readonly style="background:#f1f5f9; font-weight:700; color:#dc2626;">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:700; color:#0f172a;">Net Payable Amount (₹)</label>
+                            <input type="number" id="hon-net-val" class="form-control" value="9000" readonly style="background:#dcfce7; font-weight:900; color:#15803d;">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:20px;">
+                        <label style="font-weight:700; color:#0f172a;">Coordinator Notes &amp; Verification Remarks</label>
+                        <textarea id="hon-remarks-input" class="form-control" rows="2" placeholder="e.g. Session delivered as scheduled. Verified against attendance logs."></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:12px;">
+                        <button type="button" class="btn-action-sm" onclick="closeGenerateHonorariumModal(event)">Cancel</button>
+                        <button type="submit" class="btn-filter" style="background:#064e3b; color:#fff; font-weight:800; padding:11px 22px;">
+                            📤 Submit Honorarium Requisition
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process Honorarium, Audit & Disburse Stores Modal -->
+    <div class="modal-overlay" id="process-honorarium-modal" style="display:none;" onclick="closeProcessHonorariumModal(event)">
+        <div class="modal-card" style="max-width: 760px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>⚙️ Audit, GM Sanction &amp; Stores Payment Disbursal</h3>
+                <button type="button" class="modal-close" onclick="closeProcessHonorariumModal(event)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="process-hon-form" onsubmit="handleSaveStoresAndDisburse(event)">
+                    <input type="hidden" id="proc-hon-id">
+
+                    <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:16px; margin-bottom:20px;">
+                        <h4 style="margin:0 0 8px 0; color:#15803d; font-size:16px;" id="proc-bill-title">Honorarium Bill: HON-2026-801</h4>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13.5px; color:#334155;">
+                            <div>👤 <strong>Faculty Name:</strong> <span id="proc-fac-name">Dr. Priya Sharma</span></div>
+                            <div>🎓 <strong>Program Session:</strong> <span id="proc-session-name">Mine Safety Audit</span></div>
+                            <div>💰 <strong>Net Payable:</strong> <strong style="color:#064e3b; font-size:16px;" id="proc-net-amt">₹ 9,000</strong></div>
+                            <div>📅 <strong>Requisition Date:</strong> <span id="proc-req-date">04 Aug 2026</span></div>
+                        </div>
+                    </div>
+
+                    <h4 style="color:#064e3b; font-size:15px; font-weight:800; margin-bottom:12px; border-bottom:2px solid #f1f5f9; padding-bottom:8px;">
+                        📦 Stores Required Specifications (Handwritten Step 11 Workflow)
+                    </h4>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div class="form-group">
+                            <label style="font-weight:700; color:#0f172a;">1. UTR Number *</label>
+                            <input type="text" id="proc-utr-input" class="form-control" placeholder="e.g. UTR983204918234" required style="padding:10px 14px; font-size:14px; font-weight:700; border:1.5px solid #064e3b;">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:700; color:#0f172a;">2. Bill Number *</label>
+                            <input type="text" id="proc-billno-input" class="form-control" placeholder="e.g. IICM-BILL-2026-8841" required style="padding:10px 14px; font-size:14px; font-weight:700; border:1.5px solid #064e3b;">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+                        <div class="form-group">
+                            <label style="font-weight:700; color:#0f172a;">3. Disbursal Payment Date *</label>
+                            <input type="date" id="proc-paydate-input" class="form-control" required style="padding:10px 14px; font-size:14px; font-weight:700; border:1.5px solid #064e3b;">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-weight:700; color:#0f172a;">4. Voucher File Receipt (PDF / Image) *</label>
+                            <input type="file" id="proc-voucher-file" class="form-control" accept="application/pdf,image/*" style="padding:7px 12px; font-size:13px;">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:16px;">
+                        <div style="display:flex; gap:10px;">
+                            <button type="button" class="btn-filter" style="background:#0284c7; color:#fff; font-size:13px;" onclick="verifyFinanceAuditAction()">
+                                ✅ Step 4: Verify Finance
+                            </button>
+                            <button type="button" class="btn-filter" style="background:#16a34a; color:#fff; font-size:13px;" onclick="sanctionGMApprovalAction()">
+                                🟢 Step 5: GM Sanction
+                            </button>
+                        </div>
+
+                        <button type="submit" class="btn-filter" style="background:#064e3b; color:#fff; font-weight:800; font-size:14px; padding:11px 22px;">
+                            💸 Release Payment &amp; Save Stores Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Official Stores Voucher Document Modal -->
+    <div class="modal-overlay" id="view-voucher-modal" style="display:none;" onclick="closeViewVoucherModal(event)">
+        <div class="modal-card" style="max-width: 620px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>📄 Official Stores Voucher Receipt</h3>
+                <button type="button" class="modal-close" onclick="closeViewVoucherModal(event)">&times;</button>
+            </div>
+            <div class="modal-body" id="voucher-modal-content">
+                <!-- Dynamically injected receipt document -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-action-sm" onclick="window.print()">🖨️ Print Voucher</button>
+                <button type="button" class="btn-action-sm" onclick="closeViewVoucherModal(event)">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/api-fallback.js"></script>
+    <script src="auth.js"></script>
+    <script src="program_coordinator.js?v=20260806-facemailcard13"></script>
+    <script src="../assets/js/mobile-nav.js?v=20260806"></script>
+</body>
+</html>

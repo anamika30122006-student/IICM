@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IICM — Common Dashboard Layout Template</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .notification-bell {
+            position: relative;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: #dc3545;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--primary-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-val {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-top: 4px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- LEFT SIDEBAR (Static Fixed Navigation Component) -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">IICM Enterprise</div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item active"><a href="#">📊 Overview & Analytics</a></li>
+                <li class="sidebar-item"><a href="#">📋 Program Management</a></li>
+                <li class="sidebar-item"><a href="#">👥 Member Directory</a></li>
+                <li class="sidebar-item"><a href="#">📱 Attendance Monitor</a></li>
+                <li class="sidebar-item"><a href="#">🔔 System Alerts</a></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+                <!-- BREADCRUMB COMPONENT -->
+                <div class="breadcrumb">
+                    <span>Home</span> / <span>Dashboard</span> / <span class="active">Overview</span>
+                </div>
+
+                <!-- PROFILE MENU & NOTIFICATION BELL -->
+                <div class="user-profile-badge">
+                    <div class="notification-bell" title="Notifications">
+                        🔔 <span class="notification-count">3</span>
+                    </div>
+
+                    <div style="text-align: right; margin-left: 12px;">
+                        <div style="font-weight: 700; font-size: 13px; color: var(--primary-green);" id="user-display-name">Executive Officer</div>
+                        <span class="role-pill" id="user-display-role">ROLE</span>
+                    </div>
+
+                    <button type="button" onclick="logoutUser()" class="btn-logout">Logout</button>
+                </div>
+            </header>
+
+            <!-- CONTENT BODY (Independent Smooth Scroll Window) -->
+            <div class="content-body">
+
+                <!-- DASHBOARD CARDS METRIC GRID -->
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div>
+                            <div class="metric-label">Active Programs</div>
+                            <div class="metric-val">12</div>
+                        </div>
+                        <div style="font-size: 32px;">📊</div>
+                    </div>
+
+                    <div class="metric-card" style="border-left-color: #ffc107;">
+                        <div>
+                            <div class="metric-label">Pending Approval</div>
+                            <div class="metric-val">4</div>
+                        </div>
+                        <div style="font-size: 32px;">⏳</div>
+                    </div>
+
+                    <div class="metric-card" style="border-left-color: #28a745;">
+                        <div>
+                            <div class="metric-label">Confirmed Trainees</div>
+                            <div class="metric-val">450</div>
+                        </div>
+                        <div style="font-size: 32px;">👥</div>
+                    </div>
+
+                    <div class="metric-card" style="border-left-color: #17a2b8;">
+                        <div>
+                            <div class="metric-label">Completed Sessions</div>
+                            <div class="metric-val">88</div>
+                        </div>
+                        <div style="font-size: 32px;">🏁</div>
+                    </div>
+                </div>
+
+                <!-- MAIN WORKSPACE CARD -->
+                <div class="dash-card">
+                    <h3 style="color: var(--primary-green); margin-bottom: 16px;">Common Dashboard Layout Component</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">
+                        This reusable enterprise layout features a static fixed left sidebar, sticky top navbar, live breadcrumbs, metric cards, role badge, notification bell, and an independently scrollable workspace content panel.
+                    </p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userStr = localStorage.getItem('iicm_user');
+            if (userStr) {
+                const user = JSON.parse(userStr);
+                document.getElementById('user-display-name').innerText = user.name || user.email;
+                document.getElementById('user-display-role').innerText = user.role_code || 'USER';
+            }
+        });
+
+        function logoutUser() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

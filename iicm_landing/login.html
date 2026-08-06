@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IICM — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --g1:#0B5D3B; --g2:#0F7A4F; --gl:#EAF7F1; --gold:#D4AF37; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #071a11 0%, #0B5D3B 60%, #0e8050 100%);
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px; overflow: hidden; position: relative;
+        }
+        body::before {
+            content:''; position:absolute; width:500px; height:500px;
+            background:radial-gradient(circle,rgba(212,175,55,.12) 0%,transparent 70%);
+            top:-150px; left:-150px; border-radius:50%; pointer-events:none;
+        }
+        body::after {
+            content:''; position:absolute; width:700px; height:700px;
+            background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);
+            bottom:-250px; right:-200px; border-radius:50%; pointer-events:none;
+        }
+
+        .card {
+            background:#fff; border-radius:20px; width:100%; max-width:460px;
+            padding:40px 40px 32px;
+            box-shadow:0 30px 80px rgba(0,0,0,.45);
+            position:relative; z-index:10;
+            animation: rise .5s cubic-bezier(.16,1,.3,1) both;
+        }
+        @keyframes rise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+        /* Header */
+        .hdr { text-align:center; margin-bottom:26px; }
+        .logo {
+            width:56px; height:56px;
+            background:linear-gradient(135deg,var(--g1),var(--g2));
+            border-radius:13px; display:inline-flex;
+            align-items:center; justify-content:center;
+            font-size:18px; font-weight:900; color:var(--gold);
+            box-shadow:0 8px 24px rgba(11,93,59,.35); margin-bottom:12px;
+        }
+        .hdr h1 { font-size:21px; font-weight:800; color:var(--g1); margin-bottom:3px; }
+        .hdr p  { font-size:13px; color:#6B7280; }
+
+        /* Alert */
+        .alert {
+            padding:10px 14px; border-radius:8px; font-size:13px;
+            font-weight:500; margin-bottom:18px; display:none;
+        }
+        .alert.err { display:block; background:#FEF2F2; color:#991B1B; border:1px solid #FCA5A5; }
+        .alert.ok  { display:block; background:#ECFDF5; color:#065F46; border:1px solid #6EE7B7; }
+
+        /* Fields */
+        .fg { margin-bottom:16px; }
+        .fg label { display:block; font-size:12.5px; font-weight:600; color:#374151; margin-bottom:5px; }
+        .fg input {
+            width:100%; padding:11px 14px; font-size:14px; font-family:inherit;
+            border:1.5px solid #D1D5DB; border-radius:10px; outline:none;
+            background:#F9FAFB; color:#1F2937;
+            transition:border-color .2s,box-shadow .2s,background .2s;
+        }
+        .fg input:focus { border-color:var(--g2); background:#fff; box-shadow:0 0 0 3px rgba(15,122,79,.12); }
+
+        /* Role grid */
+        .role-lbl { font-size:12.5px; font-weight:600; color:#374151; margin-bottom:8px; }
+        .role-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:4px; }
+        .rc {
+            padding:9px 4px; border:1.5px solid #E5E7EB; border-radius:9px;
+            background:#F9FAFB; font-size:11px; font-weight:600; color:#374151;
+            cursor:pointer; text-align:center; line-height:1.3; font-family:inherit;
+            transition:all .15s; user-select:none;
+        }
+        .rc:hover { border-color:var(--g2); background:var(--gl); color:var(--g1); }
+        .rc.sel   { border-color:var(--g1); background:var(--g1); color:#fff; }
+
+        .role-err { color:#991B1B; font-size:12px; margin-bottom:12px; display:none; }
+
+        /* Button */
+        .btn {
+            width:100%; padding:13px; background:var(--g1); color:#fff; border:none;
+            border-radius:10px; font-size:15px; font-weight:700; font-family:inherit;
+            cursor:pointer; margin-top:10px;
+            transition:background .2s,transform .15s,box-shadow .2s;
+            box-shadow:0 6px 18px rgba(11,93,59,.25);
+        }
+        .btn:hover:not(:disabled) { background:var(--g2); transform:translateY(-2px); box-shadow:0 10px 24px rgba(11,93,59,.3); }
+        .btn:disabled { opacity:.7; cursor:not-allowed; }
+        .spin {
+            display:inline-block; width:13px; height:13px;
+            border:2px solid rgba(255,255,255,.4); border-top-color:#fff;
+            border-radius:50%; animation:sp .6s linear infinite;
+            vertical-align:middle; margin-right:6px;
+        }
+        @keyframes sp { to{transform:rotate(360deg)} }
+
+        .hint { text-align:center; font-size:11.5px; color:#9CA3AF; margin-top:14px; line-height:1.5; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="hdr">
+        <div class="logo">IICM</div>
+        <h1>Sign In to Portal</h1>
+        <p>Indian Institute of Coal Management</p>
+    </div>
+
+    <div id="al" class="alert"></div>
+
+    <form id="lf" novalidate>
+        <div class="fg">
+            <label>Username or Email *</label>
+            <input type="text" id="u" placeholder="Enter your username or email" autocomplete="username">
+        </div>
+        <div class="fg">
+            <label>Password *</label>
+            <input type="password" id="p" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+
+        <div class="role-lbl">Select Your Role *</div>
+        <div class="role-grid" id="rg">
+            <button type="button" class="rc" data-role="SUPER_ADMIN">Super<br>Admin</button>
+            <button type="button" class="rc" data-role="ADMIN">Admin</button>
+            <button type="button" class="rc" data-role="PROGRAM_COORDINATOR">Program<br>Coord.</button>
+            <button type="button" class="rc" data-role="FACULTY">Faculty</button>
+            <button type="button" class="rc" data-role="TRAINEE">Trainee</button>
+            <button type="button" class="rc" data-role="GM">General<br>Manager</button>
+            <button type="button" class="rc" data-role="DC">Dept.<br>Controller</button>
+            <button type="button" class="rc" data-role="COMPANY_ADMIN">Company<br>Admin</button>
+        </div>
+        <div id="re" class="role-err">Please select a role to continue.</div>
+
+        <button type="button" class="btn" id="sb" onclick="doLogin()">Sign In</button>
+    </form>
+    <p class="hint">First time? Your account is created automatically on first sign-in.<br>Returning user? Sign in with the same credentials.</p>
+</div>
+
+<script>
+/* ─── selected role ─────────────────────────────────────── */
+var chosenRole = '';
+
+// attach click to every role card
+document.getElementById('rg').querySelectorAll('.rc').forEach(function(btn){
+    btn.addEventListener('click', function(){
+        document.querySelectorAll('.rc').forEach(function(b){ b.classList.remove('sel'); });
+        this.classList.add('sel');
+        chosenRole = this.dataset.role;
+        document.getElementById('re').style.display = 'none';
+        document.getElementById('al').className = 'alert';
+    });
+});
+
+/* ─── dashboard paths (from iicm_landing/) ──────────────── */
+var DASH = {
+    'SUPER_ADMIN':         '../frontend/super_admin/dashboard.html',
+    'ADMIN':               '../frontend/admin/dashboard.html',
+    'GM':                  '../frontend/gm/dashboard.html',
+    'DC':                  '../frontend/dc/dashboard.html',
+    'PROGRAM_COORDINATOR': '../frontend/program_coordinator/dashboard.html',
+    'COMPANY_ADMIN':       '../frontend/company/dashboard.html',
+    'FACULTY':             '../frontend/faculty/dashboard.html',
+    'TRAINEE':             '../frontend/trainee/dashboard.html'
+};
+
+/* ─── alert helpers ─────────────────────────────────────── */
+function showErr(msg){
+    var el = document.getElementById('al');
+    el.textContent = msg;
+    el.className = 'alert err';
+}
+function showOk(msg){
+    var el = document.getElementById('al');
+    el.textContent = msg;
+    el.className = 'alert ok';
+}
+
+/* ─── main login ────────────────────────────────────────── */
+async function doLogin(){
+    var username = document.getElementById('u').value.trim();
+    var password = document.getElementById('p').value;
+    var btn      = document.getElementById('sb');
+
+    // validations
+    if(!username){ showErr('Please enter your username or email.'); return; }
+    if(!password){ showErr('Please enter your password.'); return; }
+    if(!chosenRole){
+        document.getElementById('re').style.display = 'block';
+        showErr('Please click on your role above.');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>Signing in...';
+    document.getElementById('al').className = 'alert';
+
+    try {
+        var res = await fetch('http://127.0.0.1:8000/api/v1/accounts/login/', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({username: username, password: password, role: chosenRole})
+        });
+
+        var data = await res.json();
+
+        if(res.ok && data.status === 'success'){
+            /* ── SAVE TO localStorage (JWT tokens + user info) ── */
+            localStorage.setItem('iicm_access_token',  data.tokens.access);
+            localStorage.setItem('iicm_refresh_token', data.tokens.refresh);
+            localStorage.setItem('iicm_user',          JSON.stringify(data.user));
+
+            showOk('Login successful! Redirecting to ' + (data.user.role_name || chosenRole) + ' dashboard...');
+
+            var target = DASH[data.user.role_code] || DASH['TRAINEE'];
+            setTimeout(function(){ window.location.href = target; }, 800);
+
+        } else {
+            /* ── show exact error from backend ── */
+            var msg = data.detail || 'Login failed. Please check your details.';
+            if(!data.detail && data.errors){
+                var e = data.errors;
+                if(typeof e === 'string') msg = e;
+                else if(e.non_field_errors) msg = e.non_field_errors[0];
+                else msg = JSON.stringify(e);
+            }
+            showErr(msg);
+        }
+
+    } catch(err){
+        showErr('Cannot connect to server. Make sure the backend is running on port 8000.');
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = 'Sign In';
+}
+</script>
+</body>
+</html>
